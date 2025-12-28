@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LoginForm from '../components/LoginForm';
+import LoginHero from '../components/LoginHero';
+---
+
+<Layout title="Student Registration Portal - Login" showNavbar={false} showFooter={false}>
+  <div class="flex w-full h-screen overflow-hidden bg-slate-100 dark:bg-slate-900">
+    <LoginForm client:load />
+    <LoginHero client:load />
+  </div>
+</Layout>

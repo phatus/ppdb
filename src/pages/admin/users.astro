@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Sidebar from '../../components/Sidebar';
+import AdminPageHeader from '../../components/AdminPageHeader';
+import UserManagementTable from '../../components/UserManagementTable';
+
+// Server-side auth check
+import { findUserById } from '../../lib/db';
+
+const sessionId = Astro.cookies.get('sessionId');
+let user = null;
+
+if (sessionId && sessionId.value) {
+  try {
+    user = await findUserById(sessionId.value);
+  } catch (e) {
+    console.error('Error fetching user:', e);
+  }
+}
+
+if (!user || user.role !== 'admin') {
+  return Astro.redirect('/login');
+}
+---
+
+<Layout title="User Management - Admin | PPDB">
+  <div class="flex h-screen overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 font-sans">
+    <Sidebar client:load />
+    
+    <div class="flex-1 flex flex-col h-full overflow-hidden relative">
+      <AdminPageHeader title="Manajemen Akun" subtitle="Kelola data akun pendaftar dan administrator" user={user} client:load />
+
+      <main class="flex-1 overflow-y-auto p-4 md:p-6 pb-20 scrollbar-thin">
+        <div class="max-w-7xl mx-auto space-y-6">
+           <UserManagementTable client:load />
+        </div>
+      </main>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DashboardHeader from '../components/DashboardHeader';
+import ProfileCard from '../components/ProfileCard';
+import StudentTable from '../components/StudentTable';
+import DashboardFooter from '../components/DashboardFooter';
+---
+
+<Layout title="Parent Dashboard - PPDB Online">
+    <div class="flex flex-col min-h-screen bg-background-light dark:bg-background-dark">
+        <DashboardHeader client:load />
+        
+        <main class="flex-1 px-4 py-8 md:px-10 lg:px-20 xl:px-40 max-w-[1440px] mx-auto w-full text-left">
+            {/* Page Heading */}
+            <div class="flex flex-col gap-1 text-left mb-8">
+                <h1 class="text-3xl font-black leading-tight tracking-[-0.033em] text-[#0d141b] dark:text-white">Dashboard</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-base font-normal">Selamat datang, kelola data pendaftaran siswa di sini.</p>
+            </div>
+
+            <ProfileCard client:load />
+            <StudentTable client:load />
+        </main>
+
+        <DashboardFooter client:load />
+    </div>
+</Layout>
+
+<style is:global>
+    /* Ensure dashboard layout handles fixed header correctly */
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+</style>

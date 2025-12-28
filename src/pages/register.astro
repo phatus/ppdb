@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RegistrationHero from '../components/RegistrationHero';
+import RegistrationForm from '../components/RegistrationForm';
+---
+
+<Layout title="School Portal Registration">
+	<div class="relative flex min-h-screen w-full flex-row overflow-hidden">
+		<RegistrationHero client:load />
+		<RegistrationForm client:load />
+	</div>
+</Layout>

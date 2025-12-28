@@ -1,0 +1,40 @@
+[
+    {
+        "id": "1766750155630",
+        "fullName": "Test Student",
+        "nisn": "6750155528",
+        "dob": "2010-01-01",
+        "gender": "Laki-laki",
+        "address": "Test Address",
+        "city": "Test City",
+        "province": "Test Province",
+        "parentEmail": "parent@test.com",
+        "phone": "08123456789",
+        "category": "reguler",
+        "registeredAt": "2025-12-26T11:55:55.630Z",
+        "status": "pending",
+        "createdBy": "1766750155589"
+    },
+    {
+        "id": "1766804850633",
+        "category": "reguler",
+        "gender": "male",
+        "role": "student",
+        "documents": {
+            "kk": "DokumenAPEX&OPEXBUMN.pdf",
+            "akta": "DokumenAPEX&OPEXBUMN.pdf",
+            "skl": "foto tampak atas.jpg"
+        },
+        "fullName": "AGUS WIDIYANTO, S.Kom",
+        "address": "RT 01 Rw 02 Krajan Kulon Jatimalang Arjosari",
+        "city": "KABUPATEN PACITAN",
+        "province": "East Java",
+        "parentEmail": "trezeq@gmail.com",
+        "phone": "081805509068",
+        "nisn": "0124220373",
+        "dob": "2025-12-27",
+        "registeredAt": "2025-12-27T03:07:30.633Z",
+        "status": "pending",
+        "createdBy": "1"
+    }
+]

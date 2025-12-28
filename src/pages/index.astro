@@ -1,25 +1,34 @@
 ---
-import '../styles/global.css';
-// Component Imports
-import Button from '../components/Button.astro';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero';
+import Timeline from '../components/Timeline';
+import Workflow from '../components/Workflow';
+import Statistics from '../components/Statistics';
+import { getAppSettings, getStudents } from '../lib/db';
 
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+const settings = await getAppSettings();
+const students = await getStudents();
+
+const totalStudents = students.length;
+const regulerCount = students.filter(s => s.category === 'reguler').length;
+const academicCount = students.filter(s => s.category === 'academic').length;
+const nonAcademicCount = students.filter(s => s.category === 'non-academic').length;
+const regulerPercentage = totalStudents > 0 ? Math.round((regulerCount / totalStudents) * 100) : 0;
+
+const stats = {
+    total: totalStudents,
+    reguler: regulerCount,
+    academic: academicCount,
+    nonAcademic: nonAcademicCount,
+    regulerPercentage
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro + TailwindCSS</title>
-	</head>
-
-	<body>
-		<div class="grid place-items-center h-screen content-center">
-			<Button>Tailwind Button in Astro!</Button>
-			<a href="/markdown-page" class="p-4 underline">Markdown is also supported...</a>
-		</div>
-	</body>
-</html>
+<Layout title="Portal PPDB - Penerimaan Peserta Didik Baru" settings={settings}>
+    <div class="bg-background-light dark:bg-background-dark">
+        <Hero client:load settings={settings} />
+        <Timeline client:load settings={settings} />
+        <Workflow client:load />
+        <Statistics client:load stats={stats} academicYear={settings.academicYear} />
+    </div>
+</Layout>

@@ -1,0 +1,45 @@
+{
+    "schoolName": "Madrasah Tsyanawiyah Negeri 1 Pacitan",
+    "academicYear": "2025/2026",
+    "registrationLive": true,
+    "announcement": {
+        "active": false,
+        "message": "Pendaftaran gelombang 1 dibuka sampai 25 Juli 2026"
+    },
+    "contact": {
+        "address": "Jl. Samanhudi No. 15",
+        "phone": "(021) 555-0123",
+        "email": "humas@mtsn1pacitan.sch.id"
+    },
+    "schedule": {
+        "registrationOpen": {
+            "date": "01",
+            "monthYear": "Oktober 2025",
+            "status": "Selesai"
+        },
+        "registrationClose": {
+            "date": "04",
+            "monthYear": "Desember 2025",
+            "status": "Selesai"
+        },
+        "selectionTest": {
+            "date": "26",
+            "monthYear": "Desember 2025",
+            "status": "Sedang Berlangsung"
+        }
+    },
+    "categorySettings": {
+        "reguler": {
+            "quota": 100,
+            "status": "open"
+        },
+        "academic": {
+            "quota": 100,
+            "status": "open"
+        },
+        "nonAcademic": {
+            "quota": 100,
+            "status": "open"
+        }
+    }
+}

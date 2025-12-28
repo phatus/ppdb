@@ -1,0 +1,57 @@
+---
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import { Toaster } from '../components/ui/sonner';
+import '../styles/global.css';
+
+import { type AppSettings } from '../lib/db';
+
+interface Props {
+	title: string;
+	showNavbar?: boolean;
+	showFooter?: boolean;
+    settings?: AppSettings;
+}
+
+const { title, showNavbar = true, showFooter = true, settings } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="light">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Portal PPDB - Penerimaan Peserta Didik Baru" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
+		
+		<!-- Material Icons -->
+		<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+	</head>
+	<body>
+		{showNavbar && <Navbar client:load />}
+		<slot />
+		{showFooter && <Footer settings={settings} />}
+		<Toaster client:load />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--accent: 136, 58, 234;
+		--accent-light: 224, 204, 250;
+		--accent-dark: 49, 10, 101;
+		--accent-gradient: linear-gradient(
+			45deg,
+			rgb(var(--accent)),
+			rgb(var(--accent-light)) 30%,
+			white 60%
+		);
+	}
+</style>

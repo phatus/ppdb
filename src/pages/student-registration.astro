@@ -1,0 +1,20 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import RegistrationWizard from '@/components/RegistrationWizard';
+import RegistrationFlowHeader from '@/components/RegistrationFlowHeader';
+---
+
+<Layout title="Student Registration">
+    <div class="min-h-screen bg-slate-50 dark:bg-slate-950">
+        <RegistrationFlowHeader client:load />
+        
+        <main class="container mx-auto max-w-3xl px-6 py-10">
+            <div class="mb-8">
+                <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Pendaftaran Siswa Baru</h1>
+                <p class="text-slate-500 dark:text-slate-400">Lengkapi data diri dan dokumen yang diperlukan.</p>
+            </div>
+
+            <RegistrationWizard client:load />
+        </main>
+    </div>
+</Layout>
