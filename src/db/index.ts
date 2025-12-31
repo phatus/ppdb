@@ -1,10 +1,9 @@
-import Database from 'better-sqlite3';
-import { drizzle } from 'drizzle-orm/better-sqlite3';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import pg from 'pg';
 import * as schema from './schema';
-import path from 'path';
 
-// Use absolute path to ensure DB is found regardless of execution context
-const dbPath = path.resolve(process.cwd(), 'app.db');
+const pool = new pg.Pool({
+    connectionString: process.env.DATABASE_URL,
+});
 
-const sqlite = new Database(dbPath);
-export const db = drizzle(sqlite, { schema });
+export const db = drizzle(pool, { schema });

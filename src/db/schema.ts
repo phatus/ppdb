@@ -1,6 +1,6 @@
-import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+import { pgTable, text, integer, jsonb } from 'drizzle-orm/pg-core';
 
-export const users = sqliteTable('users', {
+export const users = pgTable('users', {
     id: text('id').primaryKey(),
     username: text('username').notNull().unique(),
     password: text('password').notNull(),
@@ -9,7 +9,7 @@ export const users = sqliteTable('users', {
     email: text('email'),
 });
 
-export const students = sqliteTable('students', {
+export const students = pgTable('students', {
     id: text('id').primaryKey(),
     fullName: text('full_name').notNull(),
     nisn: text('nisn').notNull().unique(),
@@ -26,14 +26,14 @@ export const students = sqliteTable('students', {
     createdBy: text('created_by').notNull(),
     updatedAt: text('updated_at'),
     rejectionReason: text('rejection_reason'),
-    documents: text('documents', { mode: 'json' }),
+    documents: jsonb('documents'),
     cbtAccount: text('cbt_account'),
     cbtPassword: text('cbt_password'),
     schoolOrigin: text('school_origin'),
     photoProfile: text('photo_profile'),
 });
 
-export const settings = sqliteTable('settings', {
+export const settings = pgTable('settings', {
     id: integer('id').primaryKey(), // Singleton row with id=1
-    data: text('data', { mode: 'json' }).notNull(), // Store complex settings as JSON
+    data: jsonb('data').notNull(), // Store complex settings as JSON
 });

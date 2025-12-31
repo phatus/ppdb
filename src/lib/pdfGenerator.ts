@@ -10,12 +10,17 @@ const loadImage = (url: string): Promise<HTMLImageElement> => {
     });
 };
 
-export const generateExamCardPDF = async (student: any) => {
+export const generateExamCardPDF = async (student: any, settings?: any) => {
     const doc = new jsPDF({
         orientation: "landscape",
         unit: "mm",
         format: "a5" // Standard card size ID card is too small, A5 is good for exam card
     });
+
+    // Default Settings if not provided
+    const schoolName = settings?.schoolName || "SEKOLAH DEMO";
+    const schoolAddress = settings?.contact?.address || "Alamat Sekolah Belum Diatur";
+    const logoUrl = settings?.logoUrl || null;
 
     // === Background & Border ===
     doc.setDrawColor(0, 0, 0);
@@ -23,22 +28,35 @@ export const generateExamCardPDF = async (student: any) => {
     doc.rect(5, 5, 200, 138); // Border
 
     // === Header ===
-    // Logo placeholder (circle)
-    doc.setFillColor(200, 200, 200);
-    doc.circle(20, 20, 10, 'F');
-    doc.setFontSize(8);
-    doc.text("LOGO", 16, 21);
+    // Logo
+    if (logoUrl) {
+        try {
+            const logoImg = await loadImage(logoUrl);
+            doc.addImage(logoImg, 'PNG', 12, 10, 20, 20); // Adjust size/pos as needed
+        } catch (e) {
+            console.error("Failed to load school logo", e);
+            // Fallback Circle
+            doc.setFillColor(200, 200, 200);
+            doc.circle(22, 20, 10, 'F');
+        }
+    } else {
+        // Fallback Circle
+        doc.setFillColor(200, 200, 200);
+        doc.circle(22, 20, 10, 'F');
+        doc.setFontSize(8);
+        doc.text("LOGO", 18, 21);
+    }
 
     // School Info
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-    doc.text("SMK BATIK 1 SURAKARTA", 40, 15);
+    doc.text(schoolName.toUpperCase(), 40, 18);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
-    doc.text("KARTU PESERTA UJIAN SELEKSI PPDB 2024/2025", 40, 22);
-    doc.text("Jl. Slamet Riyadi No. 123, Surakarta, Jawa Tengah", 40, 27);
+    doc.text(`KARTU PESERTA UJIAN SELEKSI PPDB ${settings?.academicYear || ""}`, 40, 24);
+    doc.text(schoolAddress, 40, 29);
 
-    doc.line(5, 32, 205, 32); // Header separator
+    doc.line(5, 34, 205, 34); // Header separator
 
     // === Photo Placeholder or Actual Photo ===
     const photoUrl = student.photoProfile || (student.documents && student.documents.pasFoto);

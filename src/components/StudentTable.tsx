@@ -9,6 +9,7 @@ export default function StudentTable() {
     const [loading, setLoading] = useState(true);
     const [editStudent, setEditStudent] = useState<any>(null);
     const [showEditDialog, setShowEditDialog] = useState(false);
+    const [settings, setSettings] = useState<any>(null);
 
     // Delete state
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -33,6 +34,15 @@ export default function StudentTable() {
 
     useEffect(() => {
         fetchStudents();
+        // Fetch Settings
+        fetch('/api/admin/settings')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    setSettings(data.settings);
+                }
+            })
+            .catch(err => console.error("Failed to load settings for PDF", err));
     }, []);
 
     const handleEdit = (student: any) => {
@@ -281,7 +291,7 @@ export default function StudentTable() {
 
                                                 <div className="relative group/tooltip">
                                                     <button
-                                                        onClick={() => generateExamCardPDF(student)}
+                                                        onClick={() => generateExamCardPDF(student, settings)}
                                                         className={`size-9 flex items-center justify-center rounded-lg border transition-colors ${student.cbtAccount
                                                             ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 border-indigo-100 dark:border-indigo-900/50'
                                                             : 'bg-slate-50 dark:bg-slate-800/50 text-slate-400 cursor-not-allowed border-slate-100 dark:border-slate-700'

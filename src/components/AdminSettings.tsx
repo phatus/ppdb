@@ -18,6 +18,7 @@ export default function AdminSettings() {
     const [saving, setSaving] = useState(false);
     const [settings, setSettings] = useState({
         schoolName: "",
+        logoUrl: "", // Add logoUrl to state
         academicYear: "",
         registrationLive: true,
         announcement: {
@@ -88,6 +89,33 @@ export default function AdminSettings() {
             toast.error("Terjadi Kesalahan", { description: "Gagal menghubungi server" });
         } finally {
             setSaving(false);
+        }
+    };
+
+    const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('logo', file);
+
+        const toastId = toast.loading("Mengupload logo...");
+
+        try {
+            const res = await fetch('/api/admin/upload-logo', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                setSettings(prev => ({ ...prev, logoUrl: data.url }));
+                toast.success("Logo Berhasil Diupload", { id: toastId });
+            } else {
+                toast.error("Gagal Upload", { description: data.message, id: toastId });
+            }
+        } catch (error) {
+            toast.error("Error Upload", { description: "Gagal menghubungi server", id: toastId });
         }
     };
 
@@ -197,6 +225,53 @@ export default function AdminSettings() {
                     <p className="text-sm text-slate-500">Konfigurasi dasar aplikasi dan tahun ajaran.</p>
                 </div>
                 <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4 md:col-span-2 border-b border-slate-100 dark:border-slate-800 pb-6 mb-2">
+                        <Label>Logo Sekolah</Label>
+                        <div className="flex items-start gap-6">
+                            <div className="shrink-0">
+                                {settings.logoUrl ? (
+                                    <div className="relative h-32 w-32 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden bg-white flex items-center justify-center p-2">
+                                        <img
+                                            src={settings.logoUrl}
+                                            alt="Logo Sekolah"
+                                            className="max-w-full max-h-full object-contain"
+                                        />
+                                        <button
+                                            onClick={() => setSettings(prev => ({ ...prev, logoUrl: "" }))}
+                                            className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors"
+                                            title="Hapus Logo"
+                                        >
+                                            <span className="material-symbols-outlined text-[14px]">close</span>
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <div className="h-32 w-32 rounded-lg border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center text-slate-400 gap-2 bg-slate-50 dark:bg-slate-900">
+                                        <span className="material-symbols-outlined text-4xl">image</span>
+                                        <span className="text-xs">Belum ada logo</span>
+                                    </div>
+                                )}
+                            </div>
+                            <div className="space-y-2 flex-1 max-w-sm">
+                                <Label htmlFor="logoUpload" className="cursor-pointer">
+                                    <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors text-sm font-medium">
+                                        <span className="material-symbols-outlined text-[18px]">upload</span>
+                                        Pilih Logo Baru
+                                    </div>
+                                    <input
+                                        id="logoUpload"
+                                        type="file"
+                                        className="hidden"
+                                        accept="image/png, image/jpeg, image/jpg"
+                                        onChange={handleLogoUpload}
+                                    />
+                                </Label>
+                                <p className="text-xs text-slate-500">
+                                    Format: PNG, JPG, JPEG. Maksimal 2MB. Disarankan menggunakan logo dengan latar belakang transparan.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
                     <div className="space-y-2">
                         <Label htmlFor="schoolName">Nama Sekolah / Instansi</Label>
                         <Input
@@ -461,6 +536,6 @@ export default function AdminSettings() {
                     )}
                 </Button>
             </div>
-        </div>
+        </div >
     );
 }

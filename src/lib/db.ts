@@ -1,6 +1,6 @@
 import { db } from '../db';
 import { users, students, settings } from '../db/schema';
-import { eq, like, or } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto'; // Use for generating IDs
 
 // === Interfaces ===
@@ -97,7 +97,7 @@ const DEFAULT_SETTINGS: AppSettings = {
 export async function getAppSettings(): Promise<AppSettings> {
     const result = await db.select().from(settings).where(eq(settings.id, 1));
     if (result.length > 0) {
-        return JSON.parse(result[0].data as string) as AppSettings;
+        return result[0].data as AppSettings;
     }
     // Initialize default settings if not found
     await saveAppSettings(DEFAULT_SETTINGS);
@@ -106,12 +106,11 @@ export async function getAppSettings(): Promise<AppSettings> {
 
 export async function saveAppSettings(newSettings: AppSettings): Promise<void> {
     const existing = await db.select().from(settings).where(eq(settings.id, 1));
-    const dataString = JSON.stringify(newSettings);
 
     if (existing.length > 0) {
-        await db.update(settings).set({ data: dataString }).where(eq(settings.id, 1));
+        await db.update(settings).set({ data: newSettings }).where(eq(settings.id, 1));
     } else {
-        await db.insert(settings).values({ id: 1, data: dataString });
+        await db.insert(settings).values({ id: 1, data: newSettings });
     }
 }
 
